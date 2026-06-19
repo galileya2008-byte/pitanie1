@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню для сладкоежек — похудение без отказа от сладкого</title>
+  <meta name="description" content="Персональный подбор меню для тех, кто любит сладкое и хочет похудеть. Расчёт калорий по обмену веществ, полезные десерты, скачивание плана.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__brand">
+        <span class="nav__logo" aria-hidden="true">🍓</span>
+        Меню для сладкоежек
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#features">Преимущества</a></li>
+        <li><a href="#how">Как это работает</a></li>
+        <li><a href="app/index.html" class="btn btn--primary">Подобрать меню</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero-landing">
+    <div class="container hero-landing__grid">
+      <div class="hero-landing__content">
+        <span class="hero-landing__badge">Питание без жёстких запретов</span>
+        <h1 class="hero-landing__title">
+          Сладкое можно.<br><em>Лишний вес — нет.</em>
+        </h1>
+        <p class="hero-landing__text">
+          Интерактивный сервис подберёт меню с учётом вашего обмена веществ, цели, бюджета и любимых десертов.
+          Готовый план можно скачать за пару минут.
+        </p>
+        <div class="hero-landing__actions">
+          <a href="app/index.html" class="btn btn--primary btn--lg">Подобрать меню бесплатно</a>
+          <a href="#how" class="btn btn--outline btn--lg">Как это работает</a>
+        </div>
+        <div class="hero-landing__stats">
+          <div class="hero-stat">
+            <div class="hero-stat__value">5 шагов</div>
+            <div class="hero-stat__label">до готового плана</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat__value">БМР + TDEE</div>
+            <div class="hero-stat__label">точный расчёт калорий</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat__value">.txt</div>
+            <div class="hero-stat__label">скачивание меню</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-landing__visual">
+        <span class="hero-card__float">−350 ккал/день</span>
+        <div class="hero-card">
+          <div class="hero-card__header">
+            <span class="hero-card__title">Вторник · пример дня</span>
+            <span class="hero-card__kcal">1 520 ккал</span>
+          </div>
+          <div class="hero-card__meal">
+            <span class="hero-card__time">Завтрак</span>
+            <div>
+              <div class="hero-card__name">Овсянка с ягодами и мёдом</div>
+              <div class="hero-card__desc">320 ккал · клетчатка и медленные углеводы</div>
+            </div>
+          </div>
+          <div class="hero-card__meal">
+            <span class="hero-card__time">Обед</span>
+            <div>
+              <div class="hero-card__name">Куриная грудка с гречкой</div>
+              <div class="hero-card__desc">480 ккал · белок для сытости</div>
+            </div>
+          </div>
+          <div class="hero-card__meal">
+            <span class="hero-card__time">Десерт</span>
+            <div>
+              <div class="hero-card__name">Горький шоколад 85%</div>
+              <div class="hero-card__desc">110 ккал · сладкое без срыва</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Преимущества</span>
+        <h2 class="section__title">Почему это работает для сладкоежек</h2>
+        <p class="section__desc">Не очередная «диета с понедельника», а реалистичный план, который учитывает вашу любовь к сладкому.</p>
+      </div>
+      <div class="features">
+        <article class="feature-card">
+          <div class="feature-card__icon">🧬</div>
+          <h3 class="feature-card__title">Персональные калории</h3>
+          <p class="feature-card__text">Расчёт БМР и суточной нормы по формуле Миффлина — Сан Жеора с учётом пола, возраста, веса, роста и активности.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon">🍫</div>
+          <h3 class="feature-card__title">Десерты в рационе</h3>
+          <p class="feature-card__text">Шоколад, фрукты, выпечка или творожные сладости — выбираете сами, а калории уже посчитаны.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon">💰</div>
+          <h3 class="feature-card__title">Любой бюджет</h3>
+          <p class="feature-card__text">От эконом-меню на крупах и заморозке до премиум с лососем и авокадо — под ваш кошелёк.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted" id="how">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Как это работает</span>
+        <h2 class="section__title">От анкеты до готового меню</h2>
+        <p class="section__desc">Простой пошаговый подбор — без регистрации и долгих форм.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <h3 class="step-card__title">Расскажите о себе</h3>
+          <p class="step-card__text">Пол, возраст, вес, рост и уровень активности — для расчёта обмена веществ.</p>
+        </article>
+        <article class="step-card">
+          <h3 class="step-card__title">Выберите цель и срок</h3>
+          <p class="step-card__text">Мягкое похудение, активное снижение, контроль тяги к сладкому или удержание веса.</p>
+        </article>
+        <article class="step-card">
+          <h3 class="step-card__title">Укажите бюджет</h3>
+          <p class="step-card__text">Подберём продукты под ваши финансовые возможности — от эконом до премиум.</p>
+        </article>
+        <article class="step-card">
+          <h3 class="step-card__title">Получите план</h3>
+          <p class="step-card__text">Меню на неделю, список покупок и советы — скачайте в один клик.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta__box">
+        <h2 class="cta__title">Готовы попробовать?</h2>
+        <p class="cta__text">Пройдите 5 коротких шагов и получите персональный план питания уже сегодня.</p>
+        <a href="app/index.html" class="btn btn--primary btn--lg">Начать подбор меню</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <div class="site-footer__logo">🍓 Меню для сладкоежек</div>
+        <p class="site-footer__text">Интерактивный подбор питания для личного использования и клиентских проектов.</p>
+      </div>
+      <ul class="site-footer__links">
+        <li><a href="#features">Преимущества</a></li>
+        <li><a href="#how">Как работает</a></li>
+        <li><a href="app/index.html">Подобрать меню</a></li>
+      </ul>
+      <p class="site-footer__copy">
+        Не является медицинской рекомендацией. При хронических заболеваниях проконсультируйтесь с врачом.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню для сладкоежек — подбор персонального плана</title>
+  <meta name="description" content="Интерактивный подбор меню: расчёт калорий по обмену веществ, учёт цели, срока и бюджета. Скачайте готовый план питания.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="header__top">
+        <a href="../index.html" class="header__home">← На главную</a>
+      </div>
+      <div class="header__brand">
+        <span class="header__logo" aria-hidden="true">🍓</span>
+        <div>
+          <p class="header__title">Подбор меню</p>
+          <p class="header__subtitle">5 шагов до вашего плана</p>
+        </div>
+      </div>
+      <div class="header__progress" id="progressWrap">
+        <div class="progress-meta">
+          <span class="progress-step" id="progressLabel">Шаг 1 из 5</span>
+          <span class="progress-percent" id="progressPercent">20%</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressBar">
+          <div class="progress-bar__fill" id="progressFill" style="width: 20%"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="step step--active" data-step="1" id="step-1">
+        <div class="step-header">
+          <span class="step-header__tag">Шаг 1</span>
+          <h1 class="step-header__title">Расскажите о себе</h1>
+          <p class="step-header__desc">Эти данные нужны для расчёта базового обмена веществ и персональной калорийности меню.</p>
+        </div>
+        <div class="profile-form">
+          <fieldset class="prefs__group">
+            <legend class="prefs__legend">Пол</legend>
+            <div class="cards cards--gender" role="radiogroup" aria-label="Выбор пола">
+              <label class="card">
+                <input type="radio" name="gender" value="female">
+                <span class="card__inner">
+                  <span class="card__icon">👩</span>
+                  <span class="card__title">Женский</span>
+                </span>
+              </label>
+              <label class="card">
+                <input type="radio" name="gender" value="male">
+                <span class="card__inner">
+                  <span class="card__icon">👨</span>
+                  <span class="card__title">Мужской</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-field__label">Возраст</span>
+              <div class="form-field__input-wrap">
+                <input class="form-input" type="number" name="age" id="inputAge" min="16" max="80" placeholder="30" inputmode="numeric">
+                <span class="form-field__unit">лет</span>
+              </div>
+            </label>
+            <label class="form-field">
+              <span class="form-field__label">Вес</span>
+              <div class="form-field__input-wrap">
+                <input class="form-input" type="number" name="weight" id="inputWeight" min="40" max="200" placeholder="65" inputmode="decimal" step="0.1">
+                <span class="form-field__unit">кг</span>
+              </div>
+            </label>
+            <label class="form-field">
+              <span class="form-field__label">Рост</span>
+              <div class="form-field__input-wrap">
+                <input class="form-input" type="number" name="height" id="inputHeight" min="130" max="220" placeholder="168" inputmode="numeric">
+                <span class="form-field__unit">см</span>
+              </div>
+            </label>
+          </div>
+          <fieldset class="prefs__group">
+            <legend class="prefs__legend">Уровень активности</legend>
+            <div class="chips" role="radiogroup" aria-label="Уровень активности">
+              <label class="chip">
+                <input type="radio" name="activity" value="sedentary" checked>
+                <span>Мало двигаюсь</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="activity" value="light">
+                <span>Лёгкая активность</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="activity" value="moderate">
+                <span>Умеренная</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="metabolism-preview" id="metabolismPreview" hidden>
+            <div class="metabolism-preview__item">
+              <span class="metabolism-preview__value" id="previewBmr">—</span>
+              <span class="metabolism-preview__label">БМР (базовый обмен)</span>
+            </div>
+            <div class="metabolism-preview__divider" aria-hidden="true"></div>
+            <div class="metabolism-preview__item">
+              <span class="metabolism-preview__value" id="previewTdee">—</span>
+              <span class="metabolism-preview__label">Суточная норма (TDEE)</span>
+            </div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <a href="../index.html" class="btn btn--ghost">На главную</a>
+          <button type="button" class="btn btn--primary" data-action="next" disabled>Далее</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="2" id="step-2">
+        <div class="step-header">
+          <span class="step-header__tag">Шаг 2</span>
+          <h2 class="step-header__title">Какая у вас цель?</h2>
+          <p class="step-header__desc">Выберите главный приоритет — от этого зависит калорийность и баланс БЖУ.</p>
+        </div>
+        <div class="cards" role="radiogroup" aria-label="Выбор цели">
+          <label class="card">
+            <input type="radio" name="goal" value="gentle">
+            <span class="card__inner">
+              <span class="card__icon">🌸</span>
+              <span class="card__title">Мягкое похудение</span>
+              <span class="card__desc">−300–400 ккал в день, без стресса и срывов</span>
+              <span class="card__meta">~0,3–0,5 кг в неделю</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="goal" value="active">
+            <span class="card__inner">
+              <span class="card__icon">🔥</span>
+              <span class="card__title">Активное снижение</span>
+              <span class="card__desc">−500–600 ккал, заметный результат быстрее</span>
+              <span class="card__meta">~0,7–1 кг в неделю</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="goal" value="cravings">
+            <span class="card__inner">
+              <span class="card__icon">🍫</span>
+              <span class="card__title">Контроль тяги к сладкому</span>
+              <span class="card__desc">Стабильный сахар, меньше переедания вечером</span>
+              <span class="card__meta">Фокус на белке и клетчатке</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="goal" value="maintain">
+            <span class="card__inner">
+              <span class="card__icon">⚖️</span>
+              <span class="card__title">Удержание веса</span>
+              <span class="card__desc">Сбалансированный рацион с десертами 3–4 раза в неделю</span>
+              <span class="card__meta">Без дефицита калорий</span>
+            </span>
+          </label>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn btn--ghost" data-action="back">Назад</button>
+          <button type="button" class="btn btn--primary" data-action="next" disabled>Далее</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="3" id="step-3">
+        <div class="step-header">
+          <span class="step-header__tag">Шаг 3</span>
+          <h2 class="step-header__title">На какой срок планируете?</h2>
+          <p class="step-header__desc">Срок влияет на разнообразие меню и интенсивность изменений.</p>
+        </div>
+        <div class="cards cards--3" role="radiogroup" aria-label="Выбор срока">
+          <label class="card">
+            <input type="radio" name="duration" value="week">
+            <span class="card__inner">
+              <span class="card__icon">📅</span>
+              <span class="card__title">1 неделя</span>
+              <span class="card__desc">Пробный старт, 7 дней меню</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="duration" value="two-weeks">
+            <span class="card__inner">
+              <span class="card__icon">📆</span>
+              <span class="card__title">2 недели</span>
+              <span class="card__desc">Оптимально для привыкания к режиму</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="duration" value="month">
+            <span class="card__inner">
+              <span class="card__icon">🗓️</span>
+              <span class="card__title">1 месяц</span>
+              <span class="card__desc">Полный цикл с ротацией блюд</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="duration" value="quarter">
+            <span class="card__inner">
+              <span class="card__icon">🎯</span>
+              <span class="card__title">3 месяца</span>
+              <span class="card__desc">Долгосрочная стратегия и привычки</span>
+            </span>
+          </label>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn btn--ghost" data-action="back">Назад</button>
+          <button type="button" class="btn btn--primary" data-action="next" disabled>Далее</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="4" id="step-4">
+        <div class="step-header">
+          <span class="step-header__tag">Шаг 4</span>
+          <h2 class="step-header__title">Какой у вас бюджет на питание?</h2>
+          <p class="step-header__desc">Подберём продукты под ваш кошелёк — от эконом до премиум.</p>
+        </div>
+        <div class="cards cards--3" role="radiogroup" aria-label="Выбор бюджета">
+          <label class="card">
+            <input type="radio" name="budget" value="economy">
+            <span class="card__inner">
+              <span class="card__icon">💚</span>
+              <span class="card__title">Эконом</span>
+              <span class="card__desc">До 800 ₽/день · крупы, сезонные овощи, заморозка</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="budget" value="medium">
+            <span class="card__inner">
+              <span class="card__icon">✨</span>
+              <span class="card__title">Средний</span>
+              <span class="card__desc">800–1 500 ₽/день · разнообразие и качественный белок</span>
+            </span>
+          </label>
+          <label class="card">
+            <input type="radio" name="budget" value="premium">
+            <span class="card__inner">
+              <span class="card__icon">💎</span>
+              <span class="card__title">Премиум</span>
+              <span class="card__desc">От 1 500 ₽/день · лосось, авокадо, органика</span>
+            </span>
+          </label>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn btn--ghost" data-action="back">Назад</button>
+          <button type="button" class="btn btn--primary" data-action="next" disabled>Далее</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="5" id="step-5">
+        <div class="step-header">
+          <span class="step-header__tag">Шаг 5</span>
+          <h2 class="step-header__title">Ваши предпочтения</h2>
+          <p class="step-header__desc">Последний шаг — уточним формат питания и любимые сладости.</p>
+        </div>
+        <div class="prefs">
+          <fieldset class="prefs__group">
+            <legend class="prefs__legend">Формат питания</legend>
+            <div class="chips" role="radiogroup" aria-label="Формат питания">
+              <label class="chip">
+                <input type="radio" name="diet" value="omnivore" checked>
+                <span>Всёядное</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="diet" value="vegetarian">
+                <span>Вегетарианское</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="diet" value="pescatarian">
+                <span>Рыба + овощи</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="prefs__group">
+            <legend class="prefs__legend">Любимый тип сладкого</legend>
+            <div class="chips" role="radiogroup" aria-label="Тип сладкого">
+              <label class="chip">
+                <input type="radio" name="sweet" value="chocolate" checked>
+                <span>Шоколад</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="sweet" value="fruits">
+                <span>Фрукты</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="sweet" value="baking">
+                <span>Выпечка</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="sweet" value="dairy">
+                <span>Йогурты / творог</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn btn--ghost" data-action="back">Назад</button>
+          <button type="button" class="btn btn--primary" data-action="finish">Получить меню</button>
+        </div>
+      </section>
+
+      <section class="step step--result" data-step="6" id="step-6">
+        <div class="result" id="resultContent"></div>
+        <div class="step-actions step-actions--result">
+          <button type="button" class="btn btn--ghost" data-action="restart">Начать заново</button>
+          <button type="button" class="btn btn--primary" id="downloadBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Скачать меню (.txt)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Не является медицинской рекомендацией. При хронических заболеваниях проконсультируйтесь с врачом.</p>
+    </footer>
+  </div>
+
+  <script src="../js/menu-data.js"></script>
+  <script src="../js/menu-generator.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
